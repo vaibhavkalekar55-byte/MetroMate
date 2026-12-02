@@ -1,0 +1,6 @@
+{
+  "name": "MetroMate",
+  "description": "Smart Pune Metro trip planner with multilingual Gemini search, crowd estimates, last-mile options, shared auto pooling, and commuter impact metrics.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

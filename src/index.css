@@ -1,0 +1,343 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Poppins", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Poppins", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "Poppins", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Soft Glassmorphism Surface System (20px corners, translucent blur, subtle elevation) */
+.mm-glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(91, 33, 182, 0.11);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px -14px rgba(59, 18, 120, 0.16), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+}
+
+.dark .mm-glass {
+  background: rgba(25, 17, 44, 0.78);
+  border: 1px solid rgba(196, 181, 253, 0.14);
+  box-shadow: 0 16px 38px -16px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+
+.mm-glass-subtle {
+  background: rgba(245, 241, 252, 0.72);
+  border: 1px solid rgba(91, 33, 182, 0.1);
+}
+
+.dark .mm-glass-subtle {
+  background: rgba(36, 25, 62, 0.65);
+  border: 1px solid rgba(196, 181, 253, 0.12);
+}
+
+/* Ambient Page Canvas Background */
+.mm-canvas {
+  background-color: #f3effa;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(124, 58, 237, 0.11), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(234, 88, 12, 0.09), transparent 32%),
+    radial-gradient(circle at 50% 92%, rgba(91, 33, 182, 0.07), transparent 40%);
+}
+
+.dark .mm-canvas {
+  background-color: #0d0819;
+  background-image:
+    radial-gradient(circle at 14% 6%, rgba(124, 58, 237, 0.24), transparent 38%),
+    radial-gradient(circle at 86% 20%, rgba(234, 88, 12, 0.14), transparent 34%),
+    radial-gradient(circle at 50% 94%, rgba(76, 29, 149, 0.2), transparent 44%);
+}
+
+/* ==========================================================================
+   Compositor-Only Keyframes (transform & opacity only, 200-400ms ease-out)
+   ========================================================================== */
+
+@keyframes mm-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mm-stagger {
+  animation: mm-card-enter 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes mm-screen-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mm-screen-enter {
+  animation: mm-screen-fade 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes mm-ripple-expand {
+  from {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
+.mm-ripple-dot {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.42);
+  animation: mm-ripple-expand 380ms ease-out forwards;
+}
+
+@keyframes mm-shimmer-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.mm-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.mm-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: mm-shimmer-slide 1.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.dark .mm-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 100%
+  );
+}
+
+@keyframes mm-sos-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+.mm-sos-pulse {
+  position: relative;
+}
+
+.mm-sos-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 14px;
+  border: 2px solid rgba(220, 38, 38, 0.65);
+  pointer-events: none;
+  animation: mm-sos-ring 1.8s ease-out infinite;
+}
+
+@keyframes mm-shield-pop {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.mm-shield-active {
+  animation: mm-shield-pop 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes mm-avatar-join {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mm-avatar-join {
+  animation: mm-avatar-join 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes mm-confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, -48px)) rotate(var(--rot, 160deg)) scale(0.6);
+  }
+}
+
+.mm-confetti-piece {
+  animation: mm-confetti-burst 750ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes mm-pin-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.75);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mm-pin-drop {
+  animation: mm-pin-drop 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes mm-train-glide {
+  0% {
+    transform: translateX(0%);
+  }
+  85% {
+    transform: translateX(88%);
+  }
+  100% {
+    transform: translateX(88%);
+  }
+}
+
+.mm-train-glide {
+  animation: mm-train-glide 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes mm-train-loader {
+  0% {
+    transform: translateX(-18%);
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(118%);
+    opacity: 0.7;
+  }
+}
+
+.mm-train-loader {
+  animation: mm-train-loader 1.4s ease-in-out infinite;
+}
+
+@keyframes mm-dash-flow {
+  from {
+    stroke-dashoffset: 22;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.mm-dash-flow {
+  animation: mm-dash-flow 1.1s linear infinite;
+}
+
+@keyframes mm-demo-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.75), 0 0 28px rgba(234, 88, 12, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(249, 115, 22, 0.92), 0 0 38px rgba(234, 88, 12, 0.5);
+  }
+}
+
+.mm-demo-highlight {
+  animation: mm-demo-glow-pulse 1.5s ease-in-out infinite;
+  border-radius: 20px;
+}
+
+@keyframes mm-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mm-toast-enter {
+  animation: mm-toast-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
